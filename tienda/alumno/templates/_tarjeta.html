@@ -1,12 +1,20 @@
-{% comment %}
-PARTE 2 — La tarjeta de un producto (`prod`). La incluyen index.html y categoria.html con
-{% include "_tarjeta.html" %}: se escribe una sola vez.
-
-  1. El nombre enlaza al detalle con {% url 'producto' prod.id %} (nunca «producto/1/» a mano:
-     desde otra página, un enlace relativo apunta a otro sitio).
-  2. El precio con dos decimales y punto: «S/ 1.80». Ojo: el proyecto está en es-pe y
-     {{ prod.precio }} sale con coma. Busquen el sufijo «u» del filtro floatformat.
-  3. La descripción (la escribió el asistente de IA) recortada a 80 caracteres con truncatechars.
-  4. El stock con lógica condicional: 0 → «Agotado»; menos de 5 → «¡Últimas N unidades!»;
-     si no → «Stock: N».
-{% endcomment %}<p>TODO(alumno) Parte 2: tarjeta de {{ prod.nombre }}</p>
+<div class="col-lg-4 col-md-6 mb-4">
+  <div class="card h-100 shadow-sm">
+    <div class="card-body">
+      <h4 class="card-title h5">
+        <a href="{% url 'producto' prod.id %}">{{ prod.nombre }}</a>
+      </h4>
+      <h5 class="text-primary">S/ {{ prod.precio|floatformat:"2u" }}</h5>
+      <p class="card-text text-secondary">{{ prod.descripcion|truncatechars:80 }}</p>
+    </div>
+    <div class="card-footer bg-white">
+      {% if prod.stock == 0 %}
+        <span class="badge badge-danger">Agotado</span>
+      {% elif prod.stock < 5 %}
+        <span class="badge badge-warning text-dark">¡Últimas {{ prod.stock }} unidades!</span>
+      {% else %}
+        <small class="text-muted">Stock: {{ prod.stock }}</small>
+      {% endif %}
+    </div>
+  </div>
+</div>

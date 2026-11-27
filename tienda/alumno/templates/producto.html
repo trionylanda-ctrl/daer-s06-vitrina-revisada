@@ -1,15 +1,36 @@
 {% extends "layout.html" %}
-{% comment %}
-PARTE 3 — El detalle de un producto. Recibe `producto`.
 
-  1. Hereda de layout.html; el bloque `titulo` es el nombre del producto.
-  2. Nombre en un <h1>, precio «S/ 1.80» y la categoría enlazada con {% url 'categoria' ... %}.
-  3. La descripción completa, con sus párrafos: cada línea en blanco del texto separa un <p>
-     (filtro linebreaks). La escribió el asistente de IA: es texto de un tercero. Tiene que
-     verse como texto aunque traiga etiquetas HTML (miren la de «Sublime») y aunque traiga
-     «instrucciones» (miren la de «Triángulo»).
-  4. Debajo de la descripción, el aviso: «Descripción escrita por el asistente de IA de la tienda.»
-     Solo si el producto tiene descripción.
-  5. Un enlace «Volver al inicio».
-{% endcomment %}
-{% block content %}<p>TODO(alumno) Parte 3: detalle de {{ producto.nombre }}</p>{% endblock %}
+{% block titulo %}{{ producto.nombre }}{% endblock %}
+
+{% block content %}
+<div class="card mt-4 shadow-sm">
+  <div class="card-body">
+    <h1 class="card-title h3">{{ producto.nombre }}</h1>
+    <h4 class="text-primary mb-3">S/ {{ producto.precio|floatformat:"2u" }}</h4>
+    <p class="mb-2">
+      <strong>Categoría:</strong>
+      <a href="{% url 'categoria' producto.categoria.id %}">{{ producto.categoria.nombre }}</a>
+    </p>
+    <p class="mb-3">
+      <strong>Disponibilidad:</strong>
+      {% if producto.stock == 0 %}
+        <span class="badge badge-danger">Agotado</span>
+      {% elif producto.stock < 5 %}
+        <span class="badge badge-warning text-dark">¡Últimas {{ producto.stock }} unidades!</span>
+      {% else %}
+        <span class="text-muted">Stock: {{ producto.stock }}</span>
+      {% endif %}
+    </p>
+    {% if producto.descripcion %}
+      <hr>
+      <div class="descripcion">
+        {{ producto.descripcion|linebreaks }}
+      </div>
+      <p class="aviso-ia mt-3 mb-0">Descripción escrita por el asistente de IA de la tienda.</p>
+    {% endif %}
+  </div>
+</div>
+<p class="my-4">
+  <a href="{% url 'index' %}" class="btn btn-outline-secondary btn-sm">&larr; Volver al inicio</a>
+</p>
+{% endblock %}

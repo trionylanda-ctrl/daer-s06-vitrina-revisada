@@ -1,24 +1,47 @@
-{% comment %}
-PARTE 1 — La plantilla base. Todas las páginas heredan de esta.
-
-Pártanla de referencia/webshop-index.html (la misma plantilla del Lab 6 regular) y:
-  1. Carguen los estáticos con {% load static %} y {% static '...' %}, nunca con la ruta escrita a mano:
-     vendor/bootstrap/css/bootstrap.min.css, css/shop.css, vendor/jquery/jquery.min.js y
-     vendor/bootstrap/js/bootstrap.bundle.min.js (están en tienda/static/).
-  2. Un bloque `titulo` dentro de <title> y un bloque `content` donde va el contenido de cada página.
-  3. El menú lateral con las categorías reales: recorran `categorias` (la reciben todas las plantillas)
-     y enlacen cada una con {% url 'categoria' cat.id %}. La categoría que se está viendo lleva la
-     clase `active` (en categoria.html la vista también envía `categoria`).
-  4. El nombre de la tienda enlaza al inicio con {% url 'index' %}.
-Comprueben con: python manage.py duelo
-{% endcomment %}<!DOCTYPE html>
+{% load static %}
+<!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <title>TODO(alumno) layout.html</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block titulo %}Inicio{% endblock %} · Vitrina</title>
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/shop.css' %}" rel="stylesheet">
   </head>
   <body>
-    <p>TODO(alumno) Parte 1: escribir layout.html</p>
-    {% block content %}{% endblock %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}">Vitrina Tecsup</a>
+      </div>
+    </nav>
+
+    <main class="container py-3">
+      <div class="row">
+        <aside class="col-lg-3">
+          <h2 class="my-4 h3">Categorías</h2>
+          <div class="list-group">
+            {% for cat in categorias %}
+              <a href="{% url 'categoria' cat.id %}"
+                 class="list-group-item list-group-item-action{% if categoria and cat.id == categoria.id %} active{% endif %}">
+                {{ cat.nombre }}
+              </a>
+            {% endfor %}
+          </div>
+        </aside>
+
+        <section class="col-lg-9">
+          {% block content %}{% endblock %}
+        </section>
+      </div>
+    </main>
+
+    <footer class="py-4 bg-dark mt-5">
+      <div class="container">
+        <p class="m-0 text-center text-white">Vitrina · Laboratorio Extra Semana 06</p>
+      </div>
+    </footer>
+
+    <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
   </body>
 </html>
